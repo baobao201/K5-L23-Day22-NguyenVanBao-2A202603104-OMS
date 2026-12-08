@@ -12,11 +12,13 @@ Camera `sviro_zoe_rear` nhìn băng sau Renault Zoe. Seat map `zoe_rear_v1` quy 
 
 Ghi tên ảnh, mã annotation khi có, bất đồng giữa hai lượt gán và cách reviewer xử lý. Nêu trường hợp pose chưa đủ scope kèm bằng chứng.
 
-Ở lượt đầu của Khanh, trẻ trên ghế S3 trong `d22_wa04.jpg` có 13 mốc visible. Ở `d22_wa05.jpg`, trẻ nằm quay lưng trong nôi và không xác định được mốc đầu cần thiết. Frame này có mặt trong bản pose với 0 skeleton. Người phía S3 trong `d22_wa03.jpg` cũng chưa đủ căn cứ, trong khi người S5 đủ scope. Phần đối chiếu hai lượt của `w11, w13, w15` đang chờ export của các thành viên. [Bằng chứng từng ảnh của Khanh](2A202603142_VuDuyKhanh.md)
+Ở `d22_wa04.jpg`, skeleton của trẻ S3 có 13 mốc visible. Ở `d22_wa05.jpg`, Kiên đã bổ sung box trẻ S3 vào OMS sau sửa. Khanh đối chiếu vùng nôi với ảnh gốc và giữ frame Pose với 0 skeleton vì chưa xác định được mốc đầu. Ở `d22_wa03.jpg`, OMS có hai box người lớn, chỉ người S5 đủ căn cứ để gán skeleton. Khanh đã kiểm các lượt độc lập của Bảo (OMS w11, w15) và Kiên (OMS và Pose w13) với JPEG. Cả bốn đối chiếu hai lượt còn chờ bản đầu của Điệp. [Bằng chứng từng ảnh của Khanh](2A202603142_VuDuyKhanh.md)
 
 ## QC và quyết định bàn giao
 
 Liên kết phiếu QC và review log. Ghi Release, Hold hoặc Rework cùng căn cứ.
+
+Khanh đã kiểm ghế và tuổi trên 15 ảnh OMS đã bàn giao. Cả 6 box trẻ đều bật `can_review`. Mục ghế còn lỗi ở 13 box trên `w16–w20` trong lượt đầu của Bảo. Review log ghi mã box và mã ghế theo ảnh để kiểm lại sau khi Bảo sửa. [Phiếu QC mục 3–4](../../qc/qc_form.csv) · [Review log](../../qc/review_log.csv)
 
 ## Phân công và lệnh chạy lại
 

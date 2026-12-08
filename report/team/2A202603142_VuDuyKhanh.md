@@ -15,24 +15,28 @@ Lượt đầu gồm OMS `w06–w10` và pose `w01, w03, w04, w05`. Hai job cá 
 
 ## Đóng góp và kiểm chéo
 
-Đã điền phần seat map, manifest và giấy phép trong [báo cáo nhóm](group_report.md) và QC mục 3–4 cho năm ảnh OMS. Với w08, cùng vị trí S3 có hai lớp khác nhau. Giữ cả box trẻ và box ghế trẻ. Cảnh báo `R_PENDING` trên box trẻ đúng với cờ yêu cầu review. Kiên phụ trách đối chiếu w08 khi nhận bản gán riêng của Bảo.
+Đã đối chiếu 20 JPEG với SHA-256 trong manifest và ghi phần seat map, dữ liệu, giấy phép SVIRO trong [báo cáo nhóm](group_report.md). Để kiểm QC mục 3–4, dùng một bản OMS cho mỗi ảnh đã bàn giao: [Kiên sau sửa · w01–w05](../../exports/after/OMS_Kien_w01-w05.xml), [Khanh lượt đầu · w06–w10](../../exports/before/OMS_Khanh_w06-w10.xml) và [Bảo lượt đầu · w16–w20](../../exports/before/OMS_Bao_w16-w20.xml).
+
+- **Mục 3 — ghế.** Cả 10 ảnh w01–w10 khớp seat map. Cả 13 box ở w16–w20 đều ghi ngược S3/S5. Ví dụ ở w19, túi `d040befb22eec86a-b1` nằm trên bệ trái (S3), hông người lớn `-b2` ở bệ phải (S5). Đã ghi mã box và chiều sửa cho từng ảnh để Bảo xuất bản sau sửa. [Review log](../../qc/review_log.csv)
+- **Mục 4 — tuổi và cờ review.** Trong 15 ảnh trên có 7 người lớn và 6 trẻ. Cả 6 trẻ đều ngồi hoặc nằm trong ghế trẻ và đều có `can_review=true`. Checker trả 6 `R_PENDING` đúng các box trẻ ở w04, w05, w08, w17, w18, w20. Phần OMS chính còn thiếu w11–w15. [Phiếu QC](../../qc/qc_form.csv)
+- **w08.** Hai lượt đều có box trẻ và ghế trẻ. Theo ảnh gốc, cả hai ở S3 và người lớn ở S5. Hai XML khác nhau về ghế, dây của người lớn và cờ che khuất của trẻ. Kiên đã có đủ hai lượt để phân xử. [Bản độc lập của Bảo](../../exports/independent/OMS_Bao_w08_w11_w15.xml)
 
 | Ảnh pose | Người và kết quả quan sát | Điểm visible / occluded / outside |
 |---|---|---|
 | w01 | Người lớn S3. Bản CVAT bàn giao đánh dấu hai hông (ID 12–13) và hai gối gần mép dưới (ID 14–15) là visible. Hai cổ chân ở ngoài khung. | 13 / 2 / 2 |
-| w03 | Người lớn S5 cúi đầu, còn thấy mũi và mắt. Người S3 gập sâu sang trái, tóc che mặt và khuỷu tay phía xa bị thân che. Không xác định đủ sáu mốc nhìn thấy kèm một mốc đầu đáng tin để lập skeleton thứ hai. | S5 có 9 / 3 / 5 |
+| w03 | OMS sau sửa có hai người lớn S3 và S5. Người S3 gập sâu sang trái, tóc che mặt và tay xa khuất. Trên vùng cắt tăng tương phản vẫn chưa xác định đủ sáu mốc nhìn thấy kèm một mốc đầu. Người S5 thấy mũi và mắt, box `9a8d59567e9aa209-b2` khớp skeleton `-p1` theo ghế. | S5 có 9 / 3 / 5 |
 | w04 | Trẻ S3 đủ scope. Thấy mắt, mũi, hai tay và hai chân. Đệm bên ghế che một bên đầu. | 13 / 3 / 1 |
-| w05 | Trẻ nằm quay lưng về camera trong nôi S3. Có thể thấy thân và chân, nhưng không định vị được mũi, mắt hay tai trong vùng đầu tối. Giữ frame trong XML pose với 0 skeleton. Cần giữ box trẻ ở OMS của Kiên. | 0 skeleton |
+| w05 | Trẻ trong nôi S3. Thấy thân và chân, kể cả khi tăng tương phản vẫn không định vị được mũi, mắt hay tai. Pose giữ frame trống. Đã kiểm box trẻ `ccd364e53932983f-b2` tại `[168,381,343,595]` trong OMS sau sửa của Kiên, cùng S3 với ghế trẻ `-b1`. | 0 skeleton |
 
-**Các lượt đối chiếu còn chờ**
+**Các ảnh Khanh phụ trách đối chiếu hai lượt**
 
-| Ảnh | Hai bản cần nhận | Dấu hiệu để so trên ảnh gốc |
+| Ảnh | Bản độc lập đã kiểm với JPEG | Kết quả và phần còn chờ |
 |---|---|---|
-| w11 · OMS | Điệp và Bảo | Hai người ở S3 và S5, người bên phải nghiêng và bị cắt ở mép khung. |
-| w15 · OMS | Điệp và Bảo | Người lớn ở S3, trẻ và ghế trẻ ở S5. Kiểm tuổi và cờ review của trẻ. |
-| w13 · OMS và pose | Điệp và Kiên | Trẻ ngồi trong ghế ở S3, túi có quai ở S5. Đối chiếu ghế của skeleton với box trẻ và các mốc đầu. |
+| w11 · OMS | Bảo · hai box adult, cả hai ghi `belt=unknown`. | Theo hông, `865da63d190cf090-b1` ở S3, `-b2` ở S5. Bản độc lập ghi đảo hai ghế. Chờ OMS của Điệp. |
+| w15 · OMS | Bảo · trẻ `74ee075b719f8332-b1` bật `can_review`, cùng ghế trẻ `-b2`. | Trẻ và ghế trẻ ở S5, người lớn `-b3` ở S3. Bản độc lập đảo ghế của cả ba box. Chờ OMS của Điệp. |
+| w13 · OMS và Pose | Kiên · ghế trẻ `a227a59d85cedf62-b1` và trẻ `-b3` ở S3, túi `-b2` ở S5. Trẻ có `age=child`, `belt=unknown`, `can_review=true`. | Skeleton `-p1` ở S3, đủ 17 ID, có 15 visible và 2 occluded (ID 5, 12). Ảnh thấy mũi và tai bên phải ảnh. Chờ OMS và Pose của Điệp để đối chiếu box, thuộc tính, vị trí và trạng thái từng điểm. |
 
-Những nhận xét trên dựa trên JPEG. Kết quả đồng thuận, bất đồng và nhãn sau sửa sẽ do Khanh ghi khi có hai lượt export cho từng ảnh.
+Nguồn đối chiếu là [OMS độc lập của Bảo](../../exports/independent/OMS_Bao_w08_w11_w15.xml), [OMS w13 của Kiên](../../exports/independent/OMS_Kien_w13.xml) và [Pose độc lập của Kiên](../../exports/independent/Pose_Kien_w08_w13_w20.xml). Cả bốn đối chiếu hai lượt còn mở trong khi chờ bản đầu của Điệp.
 
 ## Bằng chứng
 
@@ -40,9 +44,13 @@ Những nhận xét trên dựa trên JPEG. Kết quả đồng thuận, bất �
 - OMS w08 có `2e0451039b057f52-b1` (trẻ S3), `-b2` (ghế trẻ S3) và `-b3` (người lớn S5). Pose w04 có `7fceb871ac636a18-p1` (trẻ S3).
 - Hai XML dưới đây là lượt gán đầu tiên của Khanh. Bảo có thể ghép các nhãn vào task chính của nhóm theo tên JPEG. Cả hai được xuất ở cấp task theo định dạng CVAT for images 1.1, tắt Save images và bỏ metadata. [OMS · w06 đến w10](../../exports/before/OMS_Khanh_w06-w10.xml) · [Pose · w01, w03, w04, w05](../../exports/before/Pose_Khanh_w01_w03_w04_w05.xml)
 - Checker trên bản export trả về 9 ảnh, 9 box, 3 skeleton, 0 ERROR và 1 REVIEW. Cảnh báo duy nhất nằm ở w08. [Phiếu QC](../../qc/qc_form.csv) · [Review log](../../qc/review_log.csv)
-- Trong thư mục gốc của fork, kích hoạt môi trường của bài rồi chạy lại hai lệnh sau.
+- Chạy từ thư mục gốc của fork. Thư mục đầu vào mới cho mỗi lần chạy chỉ chứa hai XML đã bàn giao của Khanh.
 
 ```powershell
-python -m oms_lab normalize --input exports/before --manifest qc/pack_manifest.jsonl --out work/khanh/normalized
-python -m oms_lab check --input work/khanh/normalized --out reports/khanh --config config/lab.yaml --fail-on-confirmed-errors
+$qcInput = Join-Path 'work/khanh/recheck' ([guid]::NewGuid().ToString())
+New-Item -ItemType Directory -Path $qcInput -Force | Out-Null
+Copy-Item -LiteralPath 'exports/before/OMS_Khanh_w06-w10.xml','exports/before/Pose_Khanh_w01_w03_w04_w05.xml' -Destination $qcInput
+& .\.venv\Scripts\python.exe -m oms_lab normalize --input $qcInput --manifest qc/pack_manifest.jsonl --out work/khanh/recheck/normalized
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& .\.venv\Scripts\python.exe -m oms_lab check --input work/khanh/recheck/normalized --out reports/khanh/recheck --config config/lab.yaml --fail-on-confirmed-errors
 ```
