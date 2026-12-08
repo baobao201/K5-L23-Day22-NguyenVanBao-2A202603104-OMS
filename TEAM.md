@@ -25,7 +25,7 @@ python -m oms_lab install-pack --pack "../class-a-student"
 | STT | Họ tên | MSSV | Vai trò và phần việc |
 |---:|---|---|---|
 | 1 | Bảo | | Trưởng nhóm. Cài gói, điều phối CVAT và phụ trách export. Sửa OMS `w16`–`w20`. Gán độc lập OMS `w08`, `w11`, `w15`. Phụ trách QC mục 8, tổng hợp báo cáo nhóm, chốt quyết định và kiểm bản nộp. |
-| 2 | Kiên | | Vẽ OMS `w01`–`w05`. Gán độc lập OMS `w13` và pose `w08`, `w13`, `w20`. Phụ trách QC mục 1, 2, 7 và chuẩn bị bằng chứng về người, ghế trẻ và độ ôm box. |
+| 2 | Hồ Trung Kiên | 2A202603090 | Vẽ OMS `w01`–`w05`. Gán độc lập OMS `w13` và pose `w08`, `w13`, `w20`. Phụ trách QC mục 1, 2, 7 và chuẩn bị bằng chứng về người, ghế trẻ và độ ôm box. |
 | 3 | Vũ Duy Khanh | 2A202603142 | Vẽ OMS `w06`–`w10`. Gán pose `w01`, `w03`, `w04`, `w05`. Phụ trách QC mục 3, 4 và ghi phần seat map, manifest, giấy phép SVIRO trong báo cáo nhóm. |
 | 4 | Điệp | | Sửa OMS `w11`–`w15`. Gán pose `w08`, `w09`, `w13`, `w20`. Gán độc lập OMS `w17`. Phụ trách QC mục 5, 6 và tổng hợp review log từ ghi chú của các reviewer. |
 | 5 | | | |
