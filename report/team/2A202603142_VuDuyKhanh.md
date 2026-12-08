@@ -38,7 +38,7 @@ Những nhận xét trên dựa trên JPEG. Kết quả đồng thuận, bất �
 
 - Hai job cá nhân đã hoàn thành trên máy lab. [OMS, job 43](http://localhost:8080/tasks/44/jobs/43) · [Pose, job 44](http://localhost:8080/tasks/45/jobs/44)
 - OMS w08 có `2e0451039b057f52-b1` (trẻ S3), `-b2` (ghế trẻ S3) và `-b3` (người lớn S5). Pose w04 có `7fceb871ac636a18-p1` (trẻ S3).
-- Trên nhánh `khanh/day22-before`, hai XML chứa phần lượt đầu của Khanh để Bảo ghép theo tên JPEG vào task chính của nhóm. Cả hai được xuất ở cấp task theo định dạng CVAT for images 1.1, tắt Save images và bỏ metadata. [OMS · 5 ảnh](../../exports/before/oms.xml) · [Pose · 4 ảnh](../../exports/before/pose.xml)
+- Trên nhánh `khanh/day22-before`, hai XML chứa phần lượt đầu của Khanh để Bảo ghép theo tên JPEG vào task chính của nhóm. Cả hai được xuất ở cấp task theo định dạng CVAT for images 1.1, tắt Save images và bỏ metadata. [OMS · w06 đến w10](../../exports/before/OMS_Khanh_w06-w10.xml) · [Pose · w01, w03, w04, w05](../../exports/before/Pose_Khanh_w01_w03_w04_w05.xml)
 - Checker trên bản export trả về 9 ảnh, 9 box, 3 skeleton, 0 ERROR và 1 REVIEW. Cảnh báo duy nhất nằm ở w08. [Phiếu QC](../../qc/qc_form.csv) · [Review log](../../qc/review_log.csv)
 - Trong thư mục gốc của fork, kích hoạt môi trường của bài rồi chạy lại hai lệnh sau.
 
