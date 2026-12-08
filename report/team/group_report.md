@@ -18,14 +18,14 @@ Camera `sviro_zoe_rear` nhìn băng sau Renault Zoe. Seat map `zoe_rear_v1` quy 
   - Ở `d22_wa09.jpg`, người lớn `S5` (`bfbfd55b1e3ce714-p1`) nghiêng sâu sang mép phải nhưng vẫn thấy rõ 6 mốc (`ID 5, 7, 9, 11, 14, 15`) kèm mốc đầu `ID 5`, đạt ngưỡng scope (`6 visible / 2 occluded / 9 outside`).
 - **Bất đồng đang chốt lên bản `after`:**
   - `w16–w20` (Bảo lượt đầu) đảo ghế `S3 ↔ S5` ở cả 13 box, làm lệch luôn khớp ghế giữa OMS `w20` (`S3`) và cả hai lượt Pose `w20` (`S5` của Điệp và Kiên); Bảo cần xuất `exports/after/OMS_Bao_w16-w20.xml` để chốt.
-  - `w11`, `w15` (Điệp vs Bảo độc lập) và `w17` (Bảo vs Điệp độc lập): bản của Điệp khớp chiều `S3/S5` trên ảnh gốc; chờ Khanh (`w11, w15`) và Kiên (`w17`) chốt cuối.
-  - `w13` (OMS & Pose Điệp vs Kiên) và `w08`, `w20` (Pose Điệp vs Kiên): đồng thuận 100% số đối tượng và mã ghế, chỉ cần thống nhất quy ước điểm tự che trong khung (`outside` vs `occluded`) và `belt` (`not_fastened` vs `unknown`) trước khi đóng `exports/after/`.
+  - Khanh đã đối chiếu OMS `w11, w13, w15` và giữ mã ghế theo Điệp. Ở w11, người S5 nghiêng ra cửa, đường dây qua thân trước bị che. Điệp cần đổi `belt` của box `865da63d190cf090-b1` sang `unknown` trong bản sau sửa. Bản độc lập ở w17 đã có để Kiên phân xử.
+  - Với Pose w13, Khanh giữ một skeleton trẻ S3, giữ ID 5 `outside`, chọn ID 12 `occluded` và chỉnh vị trí hai cổ chân theo ảnh. Điệp phụ trách xuất Pose sau sửa. Hai lượt Pose w08, w20 thuộc phần Bảo đối chiếu.
   - Xem chi tiết từng ảnh trong báo cáo của [Kiên](2A202603090_HoTrungKien.md), [Khanh](2A202603142_VuDuyKhanh.md), [Bảo](2A202603104_NguyenVanBao.md) và [Điệp](2A202603057_NguyenTuanDiep.md).
 
 ## QC và quyết định bàn giao
 
 - **Hiện trạng 8 mục QC ([qc_form.csv](../../qc/qc_form.csv)) và [review_log.csv](../../qc/review_log.csv):**
-  - Đã điền **7/8 mục QC**: Mục `1, 2, 7` (Kiên: `yes`), Mục `3` (Khanh: tạm `no` do lỗi đảo ghế `w16–w20`), Mục `4` (Khanh: `yes` trên 15 ảnh đầu, chờ bổ sung xác nhận `w11–w15` đã có đủ 2 trẻ bật `can_review=true`), Mục `5, 6` (Điệp: `yes` trên đủ 20 ảnh OMS: `0 fastened / 10 not_fastened / 10 unknown`, 6 `item` đủ cỡ).
+  - Đã điền **7/8 mục QC**. Kiên ghi `yes` cho mục 1, 2, 7. Khanh đã kiểm đủ 20 ảnh: mục 3 là `no` do 13 box đảo ghế w16–w20, mục 4 là `yes` vì 8/8 trẻ bật `can_review`. Điệp đã điền mục 5, 6. Số liệu dây an toàn ở mục 5 phản ánh các XML trước khi áp dụng quyết định w11.
   - Mục `8` (Bảo) sẽ chốt sau khi ghép đủ 4 tệp `exports/{before,after}/{oms,pose}.xml` và kiểm schema.
 - **Đề xuất quyết định hiện tại: `Hold`** *(chưa đủ điều kiện `Release`)* vì còn 13 box đảo ghế `S3 ↔ S5` ở `w16–w20` chưa cập nhật sang `exports/after/`, mục QC 3 đang là `no`, mục QC 8 chưa chốt, và chưa ghép 4 XML tổng của nhóm. Sau khi Bảo xuất bản sửa `w16–w20`, Khanh/Kiên/Bảo đóng các dòng `open` trong `review_log.csv` và `verify-submission` pass sạch, trưởng nhóm sẽ cập nhật lại đề xuất quyết định bàn giao cuối dựa trên bằng chứng thực tế.
 
