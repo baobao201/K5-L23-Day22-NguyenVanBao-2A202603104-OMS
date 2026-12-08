@@ -18,13 +18,13 @@ python -m oms_lab install-pack --pack "../class-a-student"
 
 - **OMS.** Mỗi người mở task hoặc job của mình trên CVAT lớp cấp, dùng JPEG gốc và [cấu hình nhãn OMS](config/cvat_oms_labels.json). `w01`–`w10` bắt đầu trống. Với `w11`–`w20`, tiếp tục từ prelabel của gói và kiểm lại nhãn trên ảnh. Các task đã có nhãn được dùng tiếp để export phần việc của từng người.
 - **Pose.** Khanh và Điệp làm nhóm ảnh đã giao trên task Pose riêng, dùng [cấu hình nhãn Pose](config/cvat_pose_labels.json). Lượt Pose bắt đầu trống.
-- Giữ JPEG bài làm, gói ZIP, prelabel và bản gán độc lập trên máy lab. Giữ nguyên `qc/pack_manifest.jsonl` do lệnh cài gói tạo để đưa vào [bộ hồ sơ nộp cuối](SUBMISSION.md#tệp-cần-có-trong-fork).
+- Giữ JPEG bài làm, gói ZIP và prelabel trên máy lab. Giữ riêng các bản gán độc lập đến khi reviewer nhận đủ hai lượt. Giữ nguyên `qc/pack_manifest.jsonl` do lệnh cài gói tạo để đưa vào [bộ hồ sơ nộp cuối](SUBMISSION.md#tệp-cần-có-trong-fork).
 
 ## Thành viên
 
 | STT | Họ tên | MSSV | Vai trò và phần việc |
 |---:|---|---|---|
-| 1 | Bảo | | Trưởng nhóm. Cài gói, điều phối CVAT và phụ trách export. Sửa OMS `w16`–`w20`. Gán độc lập OMS `w08`, `w11`, `w15`. Phụ trách QC mục 8, tổng hợp báo cáo nhóm, chốt quyết định và kiểm bản nộp. |
+| 1 | Nguyễn Văn Bảo | 2A202603104 | Trưởng nhóm. Cài gói, điều phối CVAT và phụ trách export. Sửa OMS `w16`–`w20`. Gán độc lập OMS `w08`, `w11`, `w15`. Phụ trách QC mục 8, tổng hợp báo cáo nhóm, chốt quyết định và kiểm bản nộp. |
 | 2 | Hồ Trung Kiên | 2A202603090 | Vẽ OMS `w01`–`w05`. Gán độc lập OMS `w13` và pose `w08`, `w13`, `w20`. Phụ trách QC mục 1, 2, 7 và chuẩn bị bằng chứng về người, ghế trẻ và độ ôm box. |
 | 3 | Vũ Duy Khanh | 2A202603142 | Vẽ OMS `w06`–`w10`. Gán pose `w01`, `w03`, `w04`, `w05`. Phụ trách QC mục 3, 4 và ghi phần seat map, manifest, giấy phép SVIRO trong báo cáo nhóm. |
 | 4 | Điệp | | Sửa OMS `w11`–`w15`. Gán pose `w08`, `w09`, `w13`, `w20`. Gán độc lập OMS `w17`. Phụ trách QC mục 5, 6 và tổng hợp review log từ ghi chú của các reviewer. |
@@ -34,7 +34,9 @@ Giữ các cột của bảng để lệnh tự kiểm đối chiếu MSSV. Nhó
 
 ## Ghép XML từ các task trên CVAT riêng
 
-Mỗi người có thể gán, lưu và export ngay khi xong phần của mình. Chọn **CVAT for images 1.1**, tắt **Save images** nếu có và lấy `annotations.xml` từ ZIP. Bảo nhận XML theo tên sau.
+Mỗi người có thể gán, lưu và export ngay khi xong phần của mình. Chọn **CVAT for images 1.1**, tắt **Save images** nếu có và lấy `annotations.xml` từ ZIP. Để bàn giao qua Git, lưu XML lượt đầu trong `exports/before/` với tên chứa người gán và phạm vi ảnh, ví dụ `OMS_Bao_w16-w20.xml`. Nếu có bản sửa, bàn giao XML mới trong `exports/after/`. Người nhận pull và mở XML theo đường dẫn đó.
+
+Khi ghép, người phụ trách sao chép và đổi tên các XML trên máy mình theo bảng sau.
 
 | Thành viên | OMS | Pose |
 |---|---|---|
@@ -43,7 +45,7 @@ Mỗi người có thể gán, lưu và export ngay khi xong phần của mình.
 | Khanh | `oms_khanh.xml` | `pose_khanh.xml` |
 | Điệp | `oms_diep.xml` | `pose_diep.xml` |
 
-Đặt sáu XML lượt đầu vào `work/team_exports/before/`. Sau review, đặt sáu XML bản cuối vào `work/team_exports/after/`. Với phần giữ nguyên sau review, dùng lại XML lượt đầu cho thư mục `after`. Giữ các lượt gán độc lập ở `work/independent/` để reviewer đối chiếu.
+Đặt các bản sao lượt đầu trong `work/team_exports/before/` và các bản sao cuối trong `work/team_exports/after/`. Thư mục `work/` là đầu vào local của lệnh ghép và được Git bỏ qua. Với phần giữ nguyên sau review, dùng lại XML lượt đầu cho thư mục `after`. Sau khi hai lượt của ảnh đã được xuất riêng, có thể bàn giao XML độc lập cho reviewer qua `exports/independent/`. Bản bàn giao qua Git cần được bỏ metadata CVAT.
 
 Chạy lệnh tương ứng từ gốc repo khi đủ sáu tệp của lượt đó.
 
