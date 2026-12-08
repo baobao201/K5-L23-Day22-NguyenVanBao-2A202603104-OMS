@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<annotations>
+  <version>1.1</version>
+  <image id="0" name="d22_wa17.jpg" width="960" height="640">
+    <box label="child_seat" source="manual" occluded="1" xtl="135.40" ytl="210.85" xbr="402.44" ybr="640.00" z_order="0">
+      <attribute name="seat">S3</attribute>
+    </box>
+    <box label="child_seat" source="manual" occluded="0" xtl="563.50" ytl="174.82" xbr="915.31" ybr="640.00" z_order="0">
+      <attribute name="seat">S5</attribute>
+    </box>
+    <box label="person" source="manual" occluded="0" xtl="125.87" ytl="237.34" xbr="365.35" ybr="584.91" z_order="0">
+      <attribute name="seat">S3</attribute>
+      <attribute name="age">child</attribute>
+      <attribute name="belt">unknown</attribute>
+      <attribute name="can_review">true</attribute>
+    </box>
+  </image>
+</annotations>
