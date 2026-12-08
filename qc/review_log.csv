@@ -1,0 +1,4 @@
+image,issue,status,reason,reviewer
+d22_wa08.jpg,R_PENDING · 2e0451039b057f52-b1,open,"Trẻ đang ngồi trong ghế trẻ S3. Đã kiểm age=child và can_review=true trên bản export lượt đầu. Giữ cờ để Kiên đối chiếu bản độc lập của Bảo.",Codex hỗ trợ Khanh
+d22_wa03.jpg,Phạm vi pose của người ở S3,open,"Người cúi sát mép trái. Khuất mặt và tay phía xa nên chưa xác lập đủ sáu điểm visible cùng mốc đầu đáng tin. Lượt đầu chỉ vẽ 9a8d59567e9aa209-p1 ở S5. Đề nghị nhóm xem người S3 trước khi chốt.",Codex hỗ trợ Khanh
+d22_wa05.jpg,Phạm vi pose của trẻ trong nôi S3,open,"Thấy thân và chân nhưng vùng đầu quay lưng trong bóng tối. Chưa xác định được mốc đầu ID 1–5. Lượt đầu giữ frame pose trống. Khi ghép cần kiểm box trẻ S3 trong OMS của Kiên.",Codex hỗ trợ Khanh

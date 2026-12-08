@@ -1,0 +1,9 @@
+item,question,answer,evidence,reviewer
+1,Mọi person kể cả trẻ đã có box?,,,
+2,Mọi child_seat kể cả ghế trống đã có box?,,,
+3,Seat đúng seat map và trùng ghế có lý do?,yes,"Phạm vi w06–w10 (5/20 ảnh). d22_wa08.jpg có 2e0451039b057f52-b1 và -b2 cùng S3 vì trẻ ngồi trong ghế trẻ; -b3 ở S5. d22_wa09.jpg có bfbfd55b1e3ce714-b2 ở S5 theo vị trí hông. Không có hai person cùng ghế trong năm ảnh. Chờ xác nhận trên bản OMS toàn nhóm.",Khanh
+4,Age có căn cứ và ca nghi trẻ đã can_review?,yes,"Phạm vi w06–w10. d22_wa08.jpg có 2e0451039b057f52-b1 là trẻ trong ghế trẻ S3 với can_review=true; -b3 là người lớn ở S5. d22_wa06.jpg và d22_wa07.jpg là ghế trẻ trống. Còn R_PENDING trên b1 để Kiên đối chiếu lượt độc lập của Bảo.",Khanh
+5,Belt khớp bằng chứng nhìn thấy?,,,
+6,Item đủ cỡ và không phải bộ phận xe?,,,
+7,Box ôm phần nhìn thấy và occluded đúng?,,,
+8,Đã lưu và export XML đủ thuộc tính?,,,
